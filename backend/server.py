@@ -385,10 +385,11 @@ def generate_starter_tasks(exam_goal: str, daily_hours: str, study_days: int) ->
 # Include the router in the main app
 app.include_router(api_router)
 
+# CORS Middleware - must be added BEFORE routes are included
 app.add_middleware(
     CORSMiddleware,
+    allow_origins=["*"],  # Allow all origins for preview environments
     allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
     allow_methods=["*"],
     allow_headers=["*"],
 )
