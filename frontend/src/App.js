@@ -10,8 +10,8 @@ import Dashboard from "@/pages/Dashboard";
 import Rooms from "@/pages/Rooms";
 import RoomPage from "@/pages/RoomPage";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-export const API = `${BACKEND_URL}/api`;
+// Use relative path for same-origin requests (no CORS issues)
+export const API = "/api";
 
 // Initialize userId on app load
 const initializeUserId = () => {
