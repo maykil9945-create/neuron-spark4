@@ -383,7 +383,7 @@ export default function RoomPage() {
           <CardContent>
             <div className="space-y-4">
               {/* Messages */}
-              <ScrollArea className="h-[500px] pr-4">
+              <ScrollArea className="h-[500px] pr-4" ref={chatContainerRef}>
                 <div className="space-y-4">
                   {messages.length === 0 ? (
                     <p className="text-center text-gray-500 py-12 text-base">
@@ -437,6 +437,8 @@ export default function RoomPage() {
                       );
                     })
                   )}
+                  {/* Invisible element to scroll to */}
+                  <div ref={chatEndRef} />
                 </div>
               </ScrollArea>
 
