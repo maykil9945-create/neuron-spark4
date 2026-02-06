@@ -80,49 +80,50 @@ export default function ProgramCreation() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4">
-      <Card className="w-full max-w-2xl" data-testid="program-creation-card">
+      <Card className="w-full max-w-2xl shadow-lg border border-gray-200" data-testid="program-creation-card">
         <CardHeader>
-          <CardTitle className="text-2xl text-center">
+          <CardTitle className="text-3xl text-center font-extrabold text-gray-900">
             {step === 1 && "Kendini Tanıt"}
             {step === 2 && "Sınav Hedefin"}
             {step === 3 && "Çalışma Programın"}
           </CardTitle>
-          <div className="flex justify-center gap-2 mt-4">
-            <div className={`h-2 w-20 rounded ${step >= 1 ? 'bg-indigo-600' : 'bg-gray-300'}`}></div>
-            <div className={`h-2 w-20 rounded ${step >= 2 ? 'bg-indigo-600' : 'bg-gray-300'}`}></div>
-            <div className={`h-2 w-20 rounded ${step >= 3 ? 'bg-indigo-600' : 'bg-gray-300'}`}></div>
+          <div className="flex justify-center gap-3 mt-6">
+            <div className={`h-2.5 w-24 rounded-full transition-all duration-300 ${step >= 1 ? 'bg-indigo-600 shadow-sm' : 'bg-gray-300'}`}></div>
+            <div className={`h-2.5 w-24 rounded-full transition-all duration-300 ${step >= 2 ? 'bg-indigo-600 shadow-sm' : 'bg-gray-300'}`}></div>
+            <div className={`h-2.5 w-24 rounded-full transition-all duration-300 ${step >= 3 ? 'bg-indigo-600 shadow-sm' : 'bg-gray-300'}`}></div>
           </div>
         </CardHeader>
 
         <CardContent className="space-y-6">
           {/* Step 1: Profile */}
           {step === 1 && (
-            <div className="space-y-4" data-testid="step-profile">
+            <div className="space-y-5" data-testid="step-profile">
               <div>
-                <Label htmlFor="name">Adın *</Label>
+                <Label htmlFor="name" className="font-semibold">Adın *</Label>
                 <Input
                   id="name"
                   placeholder="Örn: Ahmet"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  className="mt-2 border-2"
                   data-testid="input-name"
                 />
               </div>
 
               <div>
-                <Label>Alan (Opsiyonel)</Label>
-                <RadioGroup value={formData.study_field} onValueChange={(val) => setFormData({ ...formData, study_field: val })}>
-                  <div className="flex items-center space-x-2">
+                <Label className="font-semibold">Alan (Opsiyonel)</Label>
+                <RadioGroup value={formData.study_field} onValueChange={(val) => setFormData({ ...formData, study_field: val })} className="mt-3 space-y-3">
+                  <div className="flex items-center space-x-3">
                     <RadioGroupItem value="Sayısal" id="sayisal" data-testid="radio-sayisal" />
-                    <Label htmlFor="sayisal" className="cursor-pointer">Sayısal</Label>
+                    <Label htmlFor="sayisal" className="cursor-pointer font-medium">Sayısal</Label>
                   </div>
-                  <div className="flex items-center space-x-2">
+                  <div className="flex items-center space-x-3">
                     <RadioGroupItem value="EA" id="ea" data-testid="radio-ea" />
-                    <Label htmlFor="ea" className="cursor-pointer">Eşit Ağırlık</Label>
+                    <Label htmlFor="ea" className="cursor-pointer font-medium">Eşit Ağırlık</Label>
                   </div>
-                  <div className="flex items-center space-x-2">
+                  <div className="flex items-center space-x-3">
                     <RadioGroupItem value="Sözel" id="sozel" data-testid="radio-sozel" />
-                    <Label htmlFor="sozel" className="cursor-pointer">Sözel</Label>
+                    <Label htmlFor="sozel" className="cursor-pointer font-medium">Sözel</Label>
                   </div>
                 </RadioGroup>
               </div>
@@ -131,20 +132,20 @@ export default function ProgramCreation() {
 
           {/* Step 2: Exam Goal */}
           {step === 2 && (
-            <div className="space-y-4" data-testid="step-exam-goal">
-              <Label>Sınav Hedefin *</Label>
-              <RadioGroup value={formData.exam_goal} onValueChange={(val) => setFormData({ ...formData, exam_goal: val })}>
-                <div className="flex items-center space-x-2">
+            <div className="space-y-5" data-testid="step-exam-goal">
+              <Label className="font-semibold">Sınav Hedefin *</Label>
+              <RadioGroup value={formData.exam_goal} onValueChange={(val) => setFormData({ ...formData, exam_goal: val })} className="mt-3 space-y-3">
+                <div className="flex items-center space-x-3">
                   <RadioGroupItem value="TYT" id="tyt" data-testid="radio-tyt" />
-                  <Label htmlFor="tyt" className="cursor-pointer">TYT</Label>
+                  <Label htmlFor="tyt" className="cursor-pointer font-medium">TYT</Label>
                 </div>
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center space-x-3">
                   <RadioGroupItem value="AYT" id="ayt" data-testid="radio-ayt" />
-                  <Label htmlFor="ayt" className="cursor-pointer">AYT</Label>
+                  <Label htmlFor="ayt" className="cursor-pointer font-medium">AYT</Label>
                 </div>
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center space-x-3">
                   <RadioGroupItem value="TYT + AYT" id="both" data-testid="radio-both" />
-                  <Label htmlFor="both" className="cursor-pointer">TYT + AYT</Label>
+                  <Label htmlFor="both" className="cursor-pointer font-medium">TYT + AYT</Label>
                 </div>
               </RadioGroup>
             </div>
@@ -154,25 +155,25 @@ export default function ProgramCreation() {
           {step === 3 && (
             <div className="space-y-6" data-testid="step-study-schedule">
               <div>
-                <Label>Günlük Çalışma Süresi *</Label>
-                <RadioGroup value={formData.daily_hours} onValueChange={(val) => setFormData({ ...formData, daily_hours: val })}>
-                  <div className="flex items-center space-x-2">
+                <Label className="font-semibold">Günlük Çalışma Süresi *</Label>
+                <RadioGroup value={formData.daily_hours} onValueChange={(val) => setFormData({ ...formData, daily_hours: val })} className="mt-3 space-y-3">
+                  <div className="flex items-center space-x-3">
                     <RadioGroupItem value="1-2" id="hours-1-2" data-testid="radio-hours-1-2" />
-                    <Label htmlFor="hours-1-2" className="cursor-pointer">1-2 saat</Label>
+                    <Label htmlFor="hours-1-2" className="cursor-pointer font-medium">1-2 saat</Label>
                   </div>
-                  <div className="flex items-center space-x-2">
+                  <div className="flex items-center space-x-3">
                     <RadioGroupItem value="2-4" id="hours-2-4" data-testid="radio-hours-2-4" />
-                    <Label htmlFor="hours-2-4" className="cursor-pointer">2-4 saat</Label>
+                    <Label htmlFor="hours-2-4" className="cursor-pointer font-medium">2-4 saat</Label>
                   </div>
-                  <div className="flex items-center space-x-2">
+                  <div className="flex items-center space-x-3">
                     <RadioGroupItem value="4+" id="hours-4plus" data-testid="radio-hours-4plus" />
-                    <Label htmlFor="hours-4plus" className="cursor-pointer">4+ saat</Label>
+                    <Label htmlFor="hours-4plus" className="cursor-pointer font-medium">4+ saat</Label>
                   </div>
                 </RadioGroup>
               </div>
 
               <div>
-                <Label htmlFor="study-days">Haftada Kaç Gün Çalışacaksın?</Label>
+                <Label htmlFor="study-days" className="font-semibold">Haftada Kaç Gün Çalışacaksın?</Label>
                 <Input
                   id="study-days"
                   type="number"
@@ -180,18 +181,20 @@ export default function ProgramCreation() {
                   max="7"
                   value={formData.study_days}
                   onChange={(e) => setFormData({ ...formData, study_days: parseInt(e.target.value) || 1 })}
+                  className="mt-2 border-2"
                   data-testid="input-study-days"
                 />
-                <p className="text-sm text-gray-500 mt-1">1-7 gün arası</p>
+                <p className="text-sm text-gray-500 mt-2">1-7 gün arası</p>
               </div>
             </div>
           )}
 
           {/* Navigation Buttons */}
-          <div className="flex justify-between pt-4">
+          <div className="flex justify-between pt-6">
             <Button
               variant="outline"
               onClick={() => step === 1 ? navigate("/") : setStep(step - 1)}
+              className="shadow-sm hover:shadow-md transition-shadow"
               data-testid="btn-back"
             >
               <ArrowLeft className="mr-2 h-4 w-4" />
@@ -201,6 +204,7 @@ export default function ProgramCreation() {
             <Button
               onClick={handleNext}
               disabled={loading}
+              className="shadow-md hover:shadow-lg transition-shadow font-semibold"
               data-testid="btn-next"
             >
               {loading ? "Oluşturuluyor..." : step === 3 ? (
