@@ -390,28 +390,46 @@ export default function RoomPage() {
                       Henüz mesaj yok. İlk mesajı sen gönder! 💬
                     </p>
                   ) : (
-                    messages.map(message => {
+                    messages.map((message, index) => {
                       const isOwnMessage = message.user_id === currentUserId;
                       const messageLength = message.content.length;
                       // Adaptive width: short messages get narrower bubbles
                       const widthClass = messageLength < 20 ? 'max-w-[30%]' : messageLength < 50 ? 'max-w-[50%]' : 'max-w-[70%]';
                       
+                      // Check if this message is grouped with previous (same sender, consecutive)
+                      const prevMessage = index > 0 ? messages[index - 1] : null;
+                      const isGrouped = prevMessage && prevMessage.user_id === message.user_id;
+                      
+                      // Check if this is the last message in a group (next message is from different sender or last message overall)
+                      const nextMessage = index < messages.length - 1 ? messages[index + 1] : null;
+                      const isLastInGroup = !nextMessage || nextMessage.user_id !== message.user_id;
+                      
                       return (
                         <div
                           key={message.id}
-                          className={`flex gap-3 ${isOwnMessage ? 'flex-row-reverse' : ''}`}
+                          className={`flex gap-3 ${isOwnMessage ? 'flex-row-reverse' : ''} ${isGrouped ? 'mt-1' : 'mt-4'}`}
                           data-testid={`message-${message.id}`}
                         >
-                          <div className="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center font-bold flex-shrink-0 text-sm shadow-sm">
-                            {message.user_name[0].toUpperCase()}
-                          </div>
-                          <div className={`flex-1 ${widthClass} ${isOwnMessage ? 'text-right' : ''}`}>
-                            <div className={`flex items-center gap-2 mb-1 ${isOwnMessage ? 'justify-end' : ''}`}>
-                              <span className="text-sm font-semibold">{message.user_name}</span>
-                              {message.user_study_field && (
-                                <span className="text-xs text-gray-500">({message.user_study_field})</span>
-                              )}
+                          {/* Avatar: only show if not grouped (first message of sender) */}
+                          {!isGrouped ? (
+                            <div className="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center font-bold flex-shrink-0 text-sm shadow-sm">
+                              {message.user_name[0].toUpperCase()}
                             </div>
+                          ) : (
+                            <div className="w-9 flex-shrink-0"></div>
+                          )}
+                          
+                          <div className={`flex-1 ${widthClass} ${isOwnMessage ? 'text-right' : ''}`}>
+                            {/* Sender name: only show if not grouped (first message of sender) */}
+                            {!isGrouped && (
+                              <div className={`flex items-center gap-2 mb-1 ${isOwnMessage ? 'justify-end' : ''}`}>
+                                <span className="text-sm font-semibold">{message.user_name}</span>
+                                {message.user_study_field && (
+                                  <span className="text-xs text-gray-500">({message.user_study_field})</span>
+                                )}
+                              </div>
+                            )}
+                            
                             <div
                               className={`inline-block p-3 rounded-xl shadow-sm ${
                                 isOwnMessage
@@ -421,17 +439,21 @@ export default function RoomPage() {
                             >
                               <p className="text-sm break-words">{message.content}</p>
                             </div>
-                            <div className={`flex items-center gap-2 mt-1 text-xs text-gray-400 ${isOwnMessage ? 'justify-end' : ''}`}>
-                              <span>
-                                {new Date(message.timestamp).toLocaleTimeString('tr-TR', { 
-                                  hour: '2-digit', 
-                                  minute: '2-digit' 
-                                })}
-                              </span>
-                              {isOwnMessage && (
-                                <span className="text-xs text-gray-400">• görüldü</span>
-                              )}
-                            </div>
+                            
+                            {/* Timestamp: show only on last message in group for cleaner look */}
+                            {isLastInGroup && (
+                              <div className={`flex items-center gap-2 mt-1 text-xs text-gray-400 ${isOwnMessage ? 'justify-end' : ''}`}>
+                                <span>
+                                  {new Date(message.timestamp).toLocaleTimeString('tr-TR', { 
+                                    hour: '2-digit', 
+                                    minute: '2-digit' 
+                                  })}
+                                </span>
+                                {isOwnMessage && (
+                                  <span className="text-xs text-gray-400">• görüldü</span>
+                                )}
+                              </div>
+                            )}
                           </div>
                         </div>
                       );
