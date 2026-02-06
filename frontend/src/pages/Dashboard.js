@@ -158,21 +158,21 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen p-6 md:p-10">
       {/* Header */}
-      <div className="max-w-7xl mx-auto mb-10">
-        <div className="flex justify-between items-center mb-6">
+      <div className="max-w-7xl mx-auto mb-12">
+        <div className="flex justify-between items-center mb-8">
           <div>
-            <h1 className="text-4xl font-extrabold text-gray-900 mb-2" data-testid="dashboard-title">
+            <h1 className="text-5xl font-extrabold text-gray-900 mb-3" data-testid="dashboard-title">
               Merhaba, {userName}! 👋
             </h1>
-            <p className="text-base text-gray-600 font-medium">
+            <p className="text-lg text-gray-600 font-medium">
               {selectedProgram.exam_goal} • {selectedProgram.daily_hours} saat/gün
             </p>
           </div>
           <div className="flex gap-3">
-            <Button variant="outline" onClick={() => navigate("/")} data-testid="btn-home">
+            <Button variant="outline" onClick={() => navigate("/")} className="shadow-sm hover:shadow-md transition-shadow" data-testid="btn-home">
               <Home className="h-4 w-4" />
             </Button>
-            <Button variant="outline" onClick={() => navigate("/rooms")} data-testid="btn-rooms">
+            <Button variant="outline" onClick={() => navigate("/rooms")} className="shadow-sm hover:shadow-md transition-shadow" data-testid="btn-rooms">
               <Users className="mr-2 h-4 w-4" />
               Odalara Git
             </Button>
@@ -180,17 +180,17 @@ export default function Dashboard() {
         </div>
 
         {/* Progress */}
-        <Card className="mb-8">
+        <Card className="mb-10 shadow-md border border-gray-200">
           <CardContent className="pt-6 pb-6">
-            <div className="flex justify-between items-center mb-3">
-              <span className="text-base font-semibold text-gray-700">Genel İlerleme</span>
-              <span className="text-lg font-bold text-primary" data-testid="progress-percentage">
+            <div className="flex justify-between items-center mb-4">
+              <span className="text-lg font-bold text-gray-800">Genel İlerleme</span>
+              <span className="text-2xl font-extrabold text-primary" data-testid="progress-percentage">
                 {getProgress()}%
               </span>
             </div>
-            <div className="w-full bg-gray-200 rounded-full h-4">
+            <div className="w-full bg-gray-200 rounded-full h-5 shadow-inner">
               <div
-                className="bg-gradient-to-r from-primary to-accent h-4 rounded-full transition-all duration-300"
+                className="bg-gradient-to-r from-primary to-accent h-5 rounded-full transition-all duration-500 shadow-sm"
                 style={{ width: `${getProgress()}%` }}
               ></div>
             </div>
@@ -198,43 +198,45 @@ export default function Dashboard() {
         </Card>
       </div>
 
-      <div className="max-w-7xl mx-auto grid md:grid-cols-5 gap-8">
-        {/* Today's Tasks - Main Focus (3 columns) */}
-        <Card className="md:col-span-3 border-primary/20" data-testid="todays-tasks-card">
-          <CardHeader className="pb-4">
-            <CardTitle className="flex justify-between items-center text-2xl">
-              <span className="text-primary">Bugün Yapılacaklar</span>
-              <span className="text-base font-semibold text-gray-500">
+      <div className="max-w-7xl mx-auto grid md:grid-cols-5 gap-10">
+        {/* Today's Tasks - MAIN FOCUS (3 columns) */}
+        <Card className="md:col-span-3 border-2 border-primary/40 shadow-xl" data-testid="todays-tasks-card">
+          <CardHeader className="pb-5">
+            <CardTitle className="flex justify-between items-center text-3xl">
+              <span className="text-primary font-extrabold">Bugün Yapılacaklar</span>
+              <span className="text-lg font-bold text-gray-500">
                 {todaysTasks.filter(t => t.completed).length}/{todaysTasks.length}
               </span>
             </CardTitle>
           </CardHeader>
           <CardContent>
             {todaysTasks.length === 0 ? (
-              <p className="text-gray-500 text-center py-12 text-base">Bugün için görev yok</p>
+              <p className="text-gray-500 text-center py-16 text-lg">Bugün için görev yok</p>
             ) : (
-              <div className="space-y-4">
+              <div className="space-y-5">
                 {todaysTasks.map(task => (
                   <div
                     key={task.id}
-                    className="flex items-start gap-4 p-4 rounded-lg border-2 hover:bg-gray-50 hover:border-primary/30 transition-all"
+                    className="flex items-start gap-4 p-5 rounded-xl border-2 hover:bg-gray-50 hover:border-primary/40 hover:shadow-md transition-all duration-200"
                     data-testid={`task-${task.id}`}
                   >
                     <Checkbox
                       checked={task.completed}
                       onCheckedChange={() => toggleTaskComplete(task.id)}
+                      className="mt-1"
                       data-testid={`checkbox-${task.id}`}
                     />
                     <div className="flex-1">
-                      <p className={`font-semibold text-base ${task.completed ? 'line-through text-gray-400' : 'text-gray-900'}`}>
+                      <p className={`font-bold text-lg ${task.completed ? 'line-through text-gray-400' : 'text-gray-900'}`}>
                         {task.lesson} - {task.topic}
                       </p>
-                      <p className="text-sm text-gray-500 mt-1">{task.duration} dakika</p>
+                      <p className="text-sm text-gray-500 mt-1.5 font-medium">{task.duration} dakika</p>
                     </div>
                     <Button
                       variant="ghost"
                       size="sm"
                       onClick={() => deleteTask(task.id)}
+                      className="hover:bg-red-50 transition-colors"
                       data-testid={`delete-${task.id}`}
                     >
                       <Trash2 className="h-4 w-4 text-red-500" />
@@ -246,14 +248,14 @@ export default function Dashboard() {
           </CardContent>
         </Card>
 
-        {/* Weekly Program - Secondary (2 columns) */}
-        <Card className="md:col-span-2" data-testid="weekly-program-card">
+        {/* Weekly Program - SECONDARY (2 columns) */}
+        <Card className="md:col-span-2 shadow-md border border-gray-200" data-testid="weekly-program-card">
           <CardHeader className="pb-4">
             <CardTitle className="flex justify-between items-center text-lg">
-              <span>Haftalık Program</span>
+              <span className="text-gray-700">Haftalık Program</span>
               <Dialog open={showAddTask} onOpenChange={setShowAddTask}>
                 <DialogTrigger asChild>
-                  <Button size="sm" data-testid="btn-add-task">
+                  <Button size="sm" variant="outline" className="shadow-sm hover:shadow-md transition-shadow" data-testid="btn-add-task">
                     <Plus className="h-4 w-4 mr-1" />
                     Ekle
                   </Button>
@@ -326,12 +328,12 @@ export default function Dashboard() {
               ) : (
                 Object.entries(tasksByDay).map(([day, tasks]) => (
                   <div key={day} className="border-b pb-4 last:border-b-0">
-                    <h3 className="font-bold mb-3 text-primary text-sm">{day}</h3>
+                    <h3 className="font-bold mb-3 text-gray-700 text-sm">{day}</h3>
                     <div className="space-y-2">
                       {tasks.map(task => (
                         <div
                           key={task.id}
-                          className="flex justify-between items-center text-sm p-2 bg-gray-50 rounded-md"
+                          className="flex justify-between items-center text-sm p-3 bg-gray-50 rounded-lg border hover:bg-gray-100 transition-colors"
                         >
                           <span className={task.completed ? 'line-through text-gray-400' : 'text-gray-700'}>
                             {task.lesson} - {task.topic}
