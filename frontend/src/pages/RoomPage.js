@@ -24,6 +24,10 @@ export default function RoomPage() {
   const [remainingSeconds, setRemainingSeconds] = useState(0);
   const timerInterval = useRef(null);
 
+  // Chat auto-scroll refs
+  const chatEndRef = useRef(null);
+  const chatContainerRef = useRef(null);
+
   const currentUserId = localStorage.getItem("currentUserId") || localStorage.getItem("userId");
   const userName = localStorage.getItem("userName");
 
