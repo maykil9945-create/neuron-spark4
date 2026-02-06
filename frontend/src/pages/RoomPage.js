@@ -160,7 +160,9 @@ export default function RoomPage() {
       });
 
       setNewMessage("");
-      loadMessages();
+      await loadMessages();
+      // Always scroll to bottom after sending message
+      setTimeout(() => scrollToBottom(), 100);
     } catch (error) {
       console.error("Error sending message:", error);
     }
