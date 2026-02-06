@@ -6,7 +6,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import axios from "axios";
 import { API } from "@/App";
-import { Play, Pause, RotateCcw, Send, Users, ArrowLeft, Copy, Check } from "lucide-react";
+import { Play, Pause, RotateCcw, Send, Users, ArrowLeft, Copy, Check, Clock, MessageCircle } from "lucide-react";
 
 export default function RoomPage() {
   const { roomId } = useParams();
@@ -222,19 +222,20 @@ export default function RoomPage() {
       <div className="max-w-7xl mx-auto mb-8">
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-4">
-            <Button variant="outline" onClick={() => navigate("/rooms")} data-testid="btn-back">
+            <Button variant="outline" onClick={() => navigate("/rooms")} className="shadow-sm hover:shadow-md transition-shadow" data-testid="btn-back">
               <ArrowLeft className="h-4 w-4" />
             </Button>
             <div>
-              <h1 className="text-3xl font-extrabold text-gray-900" data-testid="room-name">
+              <h1 className="text-4xl font-extrabold text-gray-900" data-testid="room-name">
                 {room.name}
               </h1>
               <div className="flex items-center gap-2 mt-2">
-                <span className="text-sm text-gray-600 font-medium">Kod: {room.code}</span>
+                <span className="text-sm text-gray-600 font-semibold">Kod: {room.code}</span>
                 <Button
                   variant="ghost"
                   size="sm"
                   onClick={copyRoomCode}
+                  className="h-7 w-7 p-0 hover:bg-gray-100 transition-colors"
                   data-testid="btn-copy-code"
                 >
                   {copied ? <Check className="h-3 w-3 text-green-600" /> : <Copy className="h-3 w-3" />}
@@ -246,11 +247,11 @@ export default function RoomPage() {
       </div>
 
       <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
-        {/* Left: Participants */}
+        {/* Left: Participants + Timer CENTERPIECE */}
         <div className="space-y-8">
           {/* Participants */}
-          <Card data-testid="participants-card">
-            <CardHeader>
+          <Card className="shadow-md border border-gray-200" data-testid="participants-card">
+            <CardHeader className="pb-4">
               <CardTitle className="flex items-center gap-2 text-lg">
                 <Users className="h-5 w-5" />
                 Katılımcılar ({room.participants.length})
@@ -261,10 +262,10 @@ export default function RoomPage() {
                 {room.participants.map(participant => (
                   <div
                     key={participant.id}
-                    className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border"
+                    className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border hover:bg-gray-100 transition-colors"
                     data-testid={`participant-${participant.id}`}
                   >
-                    <div className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm">
+                    <div className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm shadow-sm">
                       {participant.name[0].toUpperCase()}
                     </div>
                     <div className="flex-1">
@@ -284,19 +285,22 @@ export default function RoomPage() {
             </CardContent>
           </Card>
 
-          {/* Timer - Centerpiece */}
-          <Card className="border-primary/30 shadow-xl" data-testid="timer-card">
-            <CardHeader>
-              <CardTitle className="text-2xl text-primary">⏱️ Kronometre</CardTitle>
+          {/* Timer - CENTERPIECE */}
+          <Card className="border-2 border-indigo-300 shadow-2xl bg-gradient-to-br from-white to-indigo-50" data-testid="timer-card">
+            <CardHeader className="pb-4">
+              <CardTitle className="text-2xl text-indigo-700 font-extrabold flex items-center gap-2">
+                <Clock className="h-7 w-7" />
+                Kronometre
+              </CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="text-center">
-                {/* Timer Input - Prioritized */}
-                <div className="mb-6">
-                  <label className="block text-sm font-semibold text-gray-700 mb-3">
-                    Çalışma Süresi
+                {/* Timer Input - PRIMARY */}
+                <div className="mb-8">
+                  <label className="block text-sm font-bold text-gray-700 mb-4">
+                    Çalışma Süresi Belirle
                   </label>
-                  <div className="flex items-center justify-center gap-3">
+                  <div className="flex items-center justify-center gap-4">
                     <Input
                       type="number"
                       min="1"
@@ -304,37 +308,37 @@ export default function RoomPage() {
                       value={timerMinutes}
                       onChange={(e) => setTimerMinutes(parseInt(e.target.value) || 1)}
                       disabled={isRunning}
-                      className="text-center text-2xl font-bold h-14 w-24 border-2"
+                      className="text-center text-3xl font-extrabold h-16 w-28 border-3 border-indigo-400 rounded-xl shadow-md focus:ring-4 focus:ring-indigo-200 transition-all"
                       data-testid="input-timer-minutes"
                     />
-                    <span className="text-lg text-gray-600 font-medium">dakika</span>
+                    <span className="text-xl text-gray-700 font-bold">dakika</span>
                   </div>
                 </div>
                 
                 {/* Timer Display - Secondary */}
-                <div className="text-6xl font-extrabold text-primary mb-6" data-testid="timer-display">
+                <div className="text-5xl font-extrabold text-indigo-600 mb-8 tracking-tight" data-testid="timer-display">
                   {formatTime(remainingSeconds)}
                 </div>
 
-                <div className="flex gap-3 justify-center">
+                <div className="flex gap-3 justify-center mb-6">
                   {!isRunning ? (
-                    <Button onClick={handleStartTimer} size="lg" data-testid="btn-timer-start">
+                    <Button onClick={handleStartTimer} size="lg" className="shadow-lg hover:shadow-xl transition-shadow font-semibold" data-testid="btn-timer-start">
                       <Play className="h-5 w-5 mr-2" />
                       Başlat
                     </Button>
                   ) : (
-                    <Button onClick={handlePauseTimer} variant="outline" size="lg" data-testid="btn-timer-pause">
+                    <Button onClick={handlePauseTimer} variant="outline" size="lg" className="shadow-md hover:shadow-lg transition-shadow font-semibold" data-testid="btn-timer-pause">
                       <Pause className="h-5 w-5 mr-2" />
                       Duraklat
                     </Button>
                   )}
                   
-                  <Button onClick={handleResetTimer} variant="outline" size="lg" data-testid="btn-timer-reset">
+                  <Button onClick={handleResetTimer} variant="outline" size="lg" className="shadow-md hover:shadow-lg transition-shadow font-semibold" data-testid="btn-timer-reset">
                     <RotateCcw className="h-5 w-5" />
                   </Button>
                 </div>
 
-                <p className="text-xs text-gray-500 mt-6 px-4">
+                <p className="text-xs text-gray-500 px-4">
                   Kronometre tüm katılımcılar için senkronize
                 </p>
               </div>
@@ -343,9 +347,12 @@ export default function RoomPage() {
         </div>
 
         {/* Right: Chat */}
-        <Card className="md:col-span-2" data-testid="chat-card">
-          <CardHeader>
-            <CardTitle className="text-xl">💬 Sohbet</CardTitle>
+        <Card className="md:col-span-2 shadow-lg border border-gray-200" data-testid="chat-card">
+          <CardHeader className="pb-4">
+            <CardTitle className="text-2xl font-bold flex items-center gap-2">
+              <MessageCircle className="h-6 w-6" />
+              Sohbet
+            </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
@@ -357,55 +364,67 @@ export default function RoomPage() {
                       Henüz mesaj yok. İlk mesajı sen gönder! 💬
                     </p>
                   ) : (
-                    messages.map(message => (
-                      <div
-                        key={message.id}
-                        className={`flex gap-3 ${message.user_id === currentUserId ? 'flex-row-reverse' : ''}`}
-                        data-testid={`message-${message.id}`}
-                      >
-                        <div className="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center font-bold flex-shrink-0 text-sm">
-                          {message.user_name[0].toUpperCase()}
-                        </div>
-                        <div className={`flex-1 max-w-[70%] ${message.user_id === currentUserId ? 'text-right' : ''}`}>
-                          <div className="flex items-center gap-2 mb-1">
-                            <span className="text-sm font-semibold">{message.user_name}</span>
-                            {message.user_study_field && (
-                              <span className="text-xs text-gray-500">({message.user_study_field})</span>
-                            )}
+                    messages.map(message => {
+                      const isOwnMessage = message.user_id === currentUserId;
+                      const messageLength = message.content.length;
+                      // Adaptive width: short messages get narrower bubbles
+                      const widthClass = messageLength < 20 ? 'max-w-[30%]' : messageLength < 50 ? 'max-w-[50%]' : 'max-w-[70%]';
+                      
+                      return (
+                        <div
+                          key={message.id}
+                          className={`flex gap-3 ${isOwnMessage ? 'flex-row-reverse' : ''}`}
+                          data-testid={`message-${message.id}`}
+                        >
+                          <div className="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center font-bold flex-shrink-0 text-sm shadow-sm">
+                            {message.user_name[0].toUpperCase()}
                           </div>
-                          <div
-                            className={`p-3 rounded-lg ${
-                              message.user_id === currentUserId
-                                ? 'bg-primary text-white'
-                                : 'bg-gray-100 text-gray-900 border'
-                            }`}
-                          >
-                            <p className="text-sm">{message.content}</p>
+                          <div className={`flex-1 ${widthClass} ${isOwnMessage ? 'text-right' : ''}`}>
+                            <div className={`flex items-center gap-2 mb-1 ${isOwnMessage ? 'justify-end' : ''}`}>
+                              <span className="text-sm font-semibold">{message.user_name}</span>
+                              {message.user_study_field && (
+                                <span className="text-xs text-gray-500">({message.user_study_field})</span>
+                              )}
+                            </div>
+                            <div
+                              className={`inline-block p-3 rounded-xl shadow-sm ${
+                                isOwnMessage
+                                  ? 'bg-primary text-white'
+                                  : 'bg-gray-100 text-gray-900 border'
+                              }`}
+                            >
+                              <p className="text-sm break-words">{message.content}</p>
+                            </div>
+                            <div className={`flex items-center gap-2 mt-1 text-xs text-gray-400 ${isOwnMessage ? 'justify-end' : ''}`}>
+                              <span>
+                                {new Date(message.timestamp).toLocaleTimeString('tr-TR', { 
+                                  hour: '2-digit', 
+                                  minute: '2-digit' 
+                                })}
+                              </span>
+                              {isOwnMessage && (
+                                <span className="text-xs text-gray-400">• görüldü</span>
+                              )}
+                            </div>
                           </div>
-                          <span className="text-xs text-gray-400 mt-1">
-                            {new Date(message.timestamp).toLocaleTimeString('tr-TR', { 
-                              hour: '2-digit', 
-                              minute: '2-digit' 
-                            })}
-                          </span>
                         </div>
-                      </div>
-                    ))
+                      );
+                    })
                   )}
                 </div>
               </ScrollArea>
 
               {/* Message Input */}
-              <div className="flex gap-3">
+              <div className="flex gap-3 pt-2">
                 <Input
                   placeholder="Mesajını yaz..."
                   value={newMessage}
                   onChange={(e) => setNewMessage(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && sendMessage()}
-                  className="border-2"
+                  className="border-2 shadow-sm focus:shadow-md transition-shadow"
                   data-testid="input-message"
                 />
-                <Button onClick={sendMessage} data-testid="btn-send-message">
+                <Button onClick={sendMessage} className="shadow-md hover:shadow-lg transition-shadow" data-testid="btn-send-message">
                   <Send className="h-4 w-4" />
                 </Button>
               </div>
