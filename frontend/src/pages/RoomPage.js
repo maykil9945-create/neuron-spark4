@@ -125,6 +125,26 @@ export default function RoomPage() {
     }
   };
 
+  // Check if user is at bottom of chat
+  const isUserAtBottom = () => {
+    if (!chatContainerRef.current) return true;
+    const { scrollTop, scrollHeight, clientHeight } = chatContainerRef.current;
+    // Consider user at bottom if within 100px of bottom
+    return scrollHeight - scrollTop - clientHeight < 100;
+  };
+
+  // Scroll to bottom of chat
+  const scrollToBottom = () => {
+    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  // Auto-scroll when messages change (only if user was at bottom)
+  useEffect(() => {
+    if (messages.length > 0 && isUserAtBottom()) {
+      scrollToBottom();
+    }
+  }, [messages]);
+
   const sendMessage = async () => {
     if (!newMessage.trim()) {
       return;
